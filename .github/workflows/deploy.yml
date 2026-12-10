@@ -31,9 +31,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint, typecheck & audit
+      - name: Lint, typegen, typecheck & audit
         run: |
           npm run lint
+          npx next typegen
           npx tsc --noEmit
           npm audit --audit-level=high
 
@@ -51,27 +52,35 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Verify Vercel CI secrets are configured
+      - name: Check Vercel CI secrets
+        id: vercel_check
         run: |
           if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
-            echo "Missing VERCEL_TOKEN, VERCEL_ORG_ID, or VERCEL_PROJECT_ID repository secrets."
-            exit 1
+            echo "::notice::Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not configured yet; skipping CLI deploy."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Setup Node.js
+        if: steps.vercel_check.outputs.ready == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
 
       - name: Install Vercel CLI
+        if: steps.vercel_check.outputs.ready == 'true'
         run: npm install -g vercel@68
 
       - name: Pull Vercel production environment
+        if: steps.vercel_check.outputs.ready == 'true'
         run: vercel pull --yes --environment=production
 
       - name: Build production artifacts
+        if: steps.vercel_check.outputs.ready == 'true'
         run: vercel build --prod
 
       - name: Deploy prebuilt artifacts to Vercel
+        if: steps.vercel_check.outputs.ready == 'true'
         run: vercel deploy --prebuilt --prod --yes
