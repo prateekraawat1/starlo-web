@@ -79,67 +79,70 @@ export function StarPortals({
 
   return (
     <>
-      {/* STAR 01: MINIMAL HERO — Orbital Italic Wordmark + 1-Line Highlight + Visual Stage */}
+      {/* STAR 01: MINIMAL HERO — Middle-Top Starlo Wordmark + Slow Staggered Reveal */}
       <section
         ref={setPortalRef(0)}
         aria-label="Star 01: Starlo Overview"
-        className="star-portal absolute left-1/2 w-[calc(100%-24px)] md:w-[min(860px,calc(100%-148px))] flex-col items-center origin-bottom will-change-transform"
+        className="star-portal absolute left-1/2 w-[calc(100%-24px)] md:w-[min(960px,calc(100%-148px))] flex-col items-center justify-between origin-center will-change-transform"
         style={{ display: "flex", opacity: 1 }}
       >
-        <div className="flex w-full flex-col items-center gap-3 sm:gap-4 text-center pb-1">
+        {/* Top-Center Anchored Name + Single-Line Highlight + CTAs */}
+        <div className="flex w-full flex-col items-center gap-3 sm:gap-4 pt-2 sm:pt-4 text-center">
           <h1
-            className="starlo-wordmark-reveal font-serif italic font-normal leading-[0.88] text-[64px] sm:text-[96px] lg:text-[116px] bg-clip-text text-transparent select-none drop-shadow-[0_0_48px_rgba(116,164,255,0.28)]"
+            className="starlo-wordmark-reveal font-serif italic font-normal leading-[0.86] text-[72px] sm:text-[116px] lg:text-[148px] bg-clip-text text-transparent select-none drop-shadow-[0_0_60px_rgba(255,130,174,0.34)]"
             style={{
-              backgroundImage: `linear-gradient(180deg, #ffffff 28%, ${theme.star} 100%)`,
+              backgroundImage: `linear-gradient(180deg, #ffffff 25%, ${theme.star} 100%)`,
             }}
           >
             Starlo
           </h1>
 
-          <p className="max-w-[540px] text-base sm:text-xl font-medium tracking-tight text-slate-100/90">
+          <p className="fade-step-1 max-w-[560px] text-base sm:text-2xl font-medium tracking-tight text-slate-100/95">
             Spotify lyrics, turned into{" "}
             <em className="font-serif italic font-normal" style={{ color: theme.star }}>
               living light.
             </em>
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="fade-step-2 flex flex-wrap items-center justify-center gap-3 pt-0.5">
             <button
               type="button"
               onClick={() => onJumpToStar(6)}
-              className="rounded px-4 py-2 text-xs sm:text-[13px] font-semibold text-[#05070d] bg-[#f5f7ff] shadow-lg transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="rounded px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#05070d] bg-[#f5f7ff] shadow-lg transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Download Starlo.exe
             </button>
             <button
               type="button"
               onClick={() => onJumpToStar(1)}
-              className="rounded border border-white/20 bg-white/[0.06] px-4 py-2 text-xs sm:text-[13px] font-semibold text-white backdrop-blur-md transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="rounded border border-white/25 bg-white/[0.06] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Travel the Galaxy ↓
             </button>
           </div>
+        </div>
 
-          <div className="w-full max-w-[660px] rounded-xl border border-white/15 bg-[#060912]/72 backdrop-blur-2xl px-4 py-3 sm:px-6 sm:py-4 shadow-[0_26px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12)]">
-            <div className="mb-1.5 flex items-center justify-between text-[11px] text-slate-300/75">
+        {/* Lower-Center Wide Live Constellation Stage + Tether */}
+        <div className="fade-step-3 flex w-full flex-col items-center">
+          <div className="w-full max-w-[820px] rounded-xl border border-white/15 bg-[#060912]/72 backdrop-blur-2xl px-4 py-3 sm:px-6 sm:py-4 shadow-[0_28px_90px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.12)]">
+            <div className="mb-1.5 flex items-center justify-between text-[11px] sm:text-xs text-slate-300/75">
               <span className="font-medium text-white/90">Constellation Stars</span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 Midnight City • M83
               </span>
             </div>
-            <div className="flex h-[108px] sm:h-[132px] items-center justify-center">
+            <div className="flex h-[116px] sm:h-[164px] items-center justify-center">
               <EnginePreview
                 styleId="constellation"
                 theme={theme}
                 speed={activeSpeed}
                 fontScale={activeScale}
-                compact
               />
             </div>
           </div>
+          <StarTether theme={theme} />
         </div>
-        <StarTether theme={theme} />
       </section>
 
       {/* STAR 02: PLATFORMS */}

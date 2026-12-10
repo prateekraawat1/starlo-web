@@ -457,8 +457,16 @@ export function GalaxyCanvas({
         const offsetX = isReduced ? 0 : (starProj.sx - w * 0.5) * 0.32;
 
         portal.style.opacity = opacity.toFixed(3);
-        portal.style.top = `${clampedStarY.toFixed(1)}px`;
-        portal.style.transform = `translate3d(calc(-50% + ${offsetX.toFixed(1)}px), -100%, 0) scale(${scale.toFixed(3)}) rotateX(${tiltX.toFixed(1)}deg) rotateY(${tiltY.toFixed(1)}deg)`;
+        if (idx === 0) {
+          // Star 01 spans from middle-top down to the glowing star anchor so there is zero empty top void
+          portal.style.top = isMobile ? "10px" : "18px";
+          portal.style.height = `${Math.max(360, clampedStarY - (isMobile ? 10 : 18)).toFixed(1)}px`;
+          portal.style.transform = `translate3d(calc(-50% + ${offsetX.toFixed(1)}px), 0, 0) scale(${scale.toFixed(3)}) rotateX(${tiltX.toFixed(1)}deg) rotateY(${tiltY.toFixed(1)}deg)`;
+        } else {
+          portal.style.height = "auto";
+          portal.style.top = `${clampedStarY.toFixed(1)}px`;
+          portal.style.transform = `translate3d(calc(-50% + ${offsetX.toFixed(1)}px), -100%, 0) scale(${scale.toFixed(3)}) rotateX(${tiltX.toFixed(1)}deg) rotateY(${tiltY.toFixed(1)}deg)`;
+        }
         portal.style.pointerEvents = absD < 0.28 ? "auto" : "none";
       });
     };

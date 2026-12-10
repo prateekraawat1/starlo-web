@@ -13,8 +13,11 @@ import {
 import { GalaxyCanvas } from "@/components/GalaxyCanvas";
 import { StarPortals } from "@/components/StarPortals";
 
+const DEFAULT_THEME =
+  THEME_PRESETS.find((preset) => preset.id === "rose_kinetic") ?? THEME_PRESETS[0];
+
 export function VerseShowcase() {
-  const [theme, setTheme] = useState<ThemePreset>(THEME_PRESETS[0]);
+  const [theme, setTheme] = useState<ThemePreset>(DEFAULT_THEME);
   const [activeStarIdx, setActiveStarIdx] = useState(0);
   const [scrollPercent, setScrollPercent] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -28,6 +31,8 @@ export function VerseShowcase() {
   const pointerTargetRef = useRef({ x: 0, y: 0 });
   const touchStartYRef = useRef<number | null>(null);
   const snapTimerRef = useRef<number | null>(null);
+  const programmaticTargetRef = useRef<number | null>(null);
+  const programmaticTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,6 +44,9 @@ export function VerseShowcase() {
       if (snapTimerRef.current !== null) {
         window.clearTimeout(snapTimerRef.current);
       }
+      if (programmaticTimerRef.current !== null) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
     };
   }, []);
 
@@ -48,7 +56,14 @@ export function VerseShowcase() {
         window.clearTimeout(snapTimerRef.current);
         snapTimerRef.current = null;
       }
+      if (programmaticTimerRef.current !== null) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
       const clamped = Math.max(0, Math.min(STAR_STATIONS.length - 1, idx));
+      programmaticTargetRef.current = clamped;
+      programmaticTimerRef.current = window.setTimeout(() => {
+        programmaticTargetRef.current = null;
+      }, 950);
       const track = scrollTrackRef.current;
       if (!track) return;
       const maxScroll = Math.max(1, track.scrollHeight - track.clientHeight);
@@ -67,6 +82,14 @@ export function VerseShowcase() {
     setScrollPercent(progress * 100);
     const nearest = Math.round(targetStarRef.current);
     setActiveStarIdx((prev) => (prev === nearest ? prev : nearest));
+
+    if (programmaticTargetRef.current !== null) {
+      if (Math.abs(targetStarRef.current - programmaticTargetRef.current) < 0.03) {
+        programmaticTargetRef.current = null;
+      } else {
+        return;
+      }
+    }
 
     if (snapTimerRef.current !== null) {
       window.clearTimeout(snapTimerRef.current);
@@ -105,7 +128,7 @@ export function VerseShowcase() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className="relative h-screen w-screen overflow-hidden bg-[#030408] text-[#f5f7ff] select-none [perspective:1200px]"
+        className="relative h-screen w-screen overflow-hidden bg-[#020307] text-[#f5f7ff] select-none [perspective:1200px]"
         onPointerMove={(e) => {
           pointerTargetRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
           pointerTargetRef.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -124,7 +147,7 @@ export function VerseShowcase() {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-55"
+            className="object-cover opacity-26"
           />
         </div>
 
@@ -140,7 +163,7 @@ export function VerseShowcase() {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-80"
+            className="object-cover opacity-44"
           />
         </div>
 
@@ -149,44 +172,23 @@ export function VerseShowcase() {
           className="pointer-events-none absolute inset-0 z-0"
           style={{
             background:
-              "radial-gradient(circle at 50% 42%, rgba(3,4,10,0.34) 0%, rgba(3,4,10,0.68) 68%, rgba(3,4,10,0.9) 100%)",
+              "radial-gradient(circle at 50% 42%, rgba(2,3,7,0.52) 0%, rgba(2,3,7,0.82) 64%, rgba(2,3,7,0.96) 100%)",
           }}
         />
 
-        {/* Layer 1: Parallax Atmospheric Glow + 12-Col Architectural Hairline Grid + Film Grain */}
+        {/* Layer 1: Deep Atmospheric Glow + Subtle Film Grain */}
         <div
           ref={ambientGlowRef}
           aria-hidden="true"
           className="pointer-events-none absolute -inset-[15%] z-[1] transition-[background] duration-500 will-change-transform"
           style={{
-            background: `radial-gradient(circle at ${activeStation.glowX}% ${activeStation.glowY}%, ${theme.primary}38 0%, ${theme.secondary}1c 38%, transparent 70%), radial-gradient(circle at ${100 - activeStation.glowX}% ${100 - activeStation.glowY}%, ${theme.secondary}22 0%, transparent 55%)`,
+            background: `radial-gradient(circle at ${activeStation.glowX}% ${activeStation.glowY}%, ${theme.primary}1e 0%, ${theme.secondary}0e 36%, transparent 68%), radial-gradient(circle at ${100 - activeStation.glowX}% ${100 - activeStation.glowY}%, ${theme.secondary}12 0%, transparent 52%)`,
           }}
         />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] grid grid-cols-4 px-3.5 md:grid-cols-12 md:px-11"
-        >
-          {Array.from({ length: 12 }, (_, idx) => (
-            <div
-              key={idx}
-              className={`h-full border-l border-white/[0.042] ${
-                idx >= 4 ? "hidden md:block" : ""
-              } ${idx === 11 ? "md:border-r" : idx === 3 ? "border-r md:border-r-0" : ""}`}
-            />
-          ))}
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-16 z-[2] h-px bg-white/[0.045]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-14 z-[2] h-px bg-white/[0.045]"
-        />
-        <div
-          aria-hidden="true"
-          className="film-grain pointer-events-none absolute inset-0 z-[3] opacity-[0.055]"
+          className="film-grain pointer-events-none absolute inset-0 z-[3] opacity-[0.04]"
         />
 
         {/* Layer 2: Multi-Depth 3D Parallax Star-Travel Canvas */}
@@ -206,7 +208,7 @@ export function VerseShowcase() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[5] transition-shadow duration-500"
           style={{
-            boxShadow: `inset 0 0 68px ${theme.primary}34, inset 0 0 124px ${theme.secondary}22`,
+            boxShadow: `inset 0 0 68px ${theme.primary}22, inset 0 0 124px ${theme.secondary}14`,
           }}
         />
 
@@ -222,7 +224,7 @@ export function VerseShowcase() {
         </div>
 
         {/* Fixed Edge-Pinned Navigation Header */}
-        <header className="pointer-events-none absolute top-3 left-3.5 right-3.5 md:top-4 md:left-6 md:right-6 z-40 flex items-center justify-between gap-3">
+        <header className="fade-step-chrome pointer-events-none absolute top-3 left-3.5 right-3.5 md:top-4 md:left-6 md:right-6 z-40 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => jumpToStar(0)}
@@ -296,7 +298,7 @@ export function VerseShowcase() {
         {/* Left Edge Utility Rail (Desktop) */}
         <aside
           aria-label="Quick utilities"
-          className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-2"
+          className="fade-step-chrome hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-2"
         >
           <button
             type="button"
@@ -335,7 +337,7 @@ export function VerseShowcase() {
         {/* Right Edge Star-Map Waypoint Rail (Desktop) */}
         <aside
           aria-label="Galaxy Star Map"
-          className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5"
+          className="fade-step-chrome hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5"
         >
           {STAR_STATIONS.map((st, idx) => {
             const isCurrent = idx === activeStarIdx;
@@ -391,7 +393,7 @@ export function VerseShowcase() {
         </main>
 
         {/* Compact Bottom HUD */}
-        <footer className="absolute bottom-2.5 left-3 right-3 md:bottom-3 md:left-6 md:right-6 z-40 flex items-center justify-between gap-3 rounded border border-white/12 bg-[#05070f]/75 px-3 py-2 md:px-4 backdrop-blur-xl">
+        <footer className="fade-step-chrome absolute bottom-2.5 left-3 right-3 md:bottom-3 md:left-6 md:right-6 z-40 flex items-center justify-between gap-3 rounded border border-white/12 bg-[#05070f]/75 px-3 py-2 md:px-4 backdrop-blur-xl">
           <div className="flex min-w-0 items-center gap-2.5">
             <span
               className="font-mono text-[10.5px] font-bold whitespace-nowrap"

@@ -3,10 +3,10 @@
 :root {
   --background: #03040a;
   --foreground: #f5f7ff;
-  --v-primary: #208aff;
-  --v-secondary: #2e36ff;
-  --v-star: #74a4ff;
-  --v-line: #769ce8;
+  --v-primary: #ff7aa8;
+  --v-secondary: #ff4582;
+  --v-star: #ff82ae;
+  --v-line: #ffeef4;
 }
 
 @theme inline {
@@ -42,24 +42,58 @@ body {
 @keyframes starloReveal {
   0% {
     opacity: 0;
-    transform: translateY(-22px) scale(0.94);
+    transform: translateY(-18px) scale(0.95);
     filter: blur(14px);
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
   }
   65% {
-    opacity: 0.94;
+    opacity: 0.92;
     filter: blur(1.5px);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
     filter: blur(0px);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+  }
+}
+
+@keyframes slowStaggerFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
   }
 }
 
 .starlo-wordmark-reveal {
-  animation: starloReveal 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  animation: starloReveal 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+
+.fade-step-1 {
+  opacity: 0;
+  animation: slowStaggerFade 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+}
+
+.fade-step-2 {
+  opacity: 0;
+  animation: slowStaggerFade 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.25s forwards;
+}
+
+.fade-step-3 {
+  opacity: 0;
+  animation: slowStaggerFade 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.75s forwards;
+}
+
+.fade-step-chrome {
+  opacity: 0;
+  animation: slowStaggerFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.15s forwards;
 }
 
 @keyframes eqBar {
@@ -95,10 +129,15 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .starlo-wordmark-reveal,
+  .fade-step-1,
+  .fade-step-2,
+  .fade-step-3,
+  .fade-step-chrome,
   .animate-eq-bar,
   .animate-pulse-ring {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;
+    transform: none !important;
   }
 }
