@@ -9,7 +9,8 @@ interface GalaxyCanvasProps {
   pointerTargetRef: React.MutableRefObject<{ x: number; y: number }>;
   portalRefs: React.MutableRefObject<(HTMLElement | null)[]>;
   ambientGlowRef: React.RefObject<HTMLDivElement | null>;
-  backdropImgRef: React.RefObject<HTMLDivElement | null>;
+  nebulaLayerRef: React.RefObject<HTMLDivElement | null>;
+  cosmicLayerRef: React.RefObject<HTMLDivElement | null>;
   reducedMotion: boolean;
 }
 
@@ -132,7 +133,8 @@ export function GalaxyCanvas({
   pointerTargetRef,
   portalRefs,
   ambientGlowRef,
-  backdropImgRef,
+  nebulaLayerRef,
+  cosmicLayerRef,
   reducedMotion,
 }: GalaxyCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -194,10 +196,15 @@ export function GalaxyCanvas({
       const warpFactor = isReduced ? 0 : Math.min(1, Math.abs(velocity) * 18);
       const camZ = currentStarFloat * Z_STEP;
 
-      // Deep galaxy illustration parallax (slowest plane, subtle Z zoom across scroll)
-      if (backdropImgRef.current) {
-        const bgScale = 1.08 + (currentStarFloat / (STAR_STATIONS.length - 1)) * 0.08;
-        backdropImgRef.current.style.transform = `translate3d(${(-pointerX * 12).toFixed(1)}px, ${(-pointerY * 9 - currentStarFloat * 4).toFixed(1)}px, 0) scale(${bgScale.toFixed(3)})`;
+      // Dual-plane cosmic + nebula artwork parallax
+      const progressNorm = currentStarFloat / (STAR_STATIONS.length - 1);
+      if (nebulaLayerRef.current) {
+        const nebScale = 1.07 + progressNorm * 0.06;
+        nebulaLayerRef.current.style.transform = `translate3d(${(-pointerX * 10).toFixed(1)}px, ${(-pointerY * 8 - currentStarFloat * 3).toFixed(1)}px, 0) scale(${nebScale.toFixed(3)})`;
+      }
+      if (cosmicLayerRef.current) {
+        const cosScale = 1.09 + progressNorm * 0.09;
+        cosmicLayerRef.current.style.transform = `translate3d(${(-pointerX * 18).toFixed(1)}px, ${(-pointerY * 13 - currentStarFloat * 6).toFixed(1)}px, 0) scale(${cosScale.toFixed(3)})`;
       }
 
       if (ambientGlowRef.current) {
@@ -481,7 +488,7 @@ export function GalaxyCanvas({
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [ambientGlowRef, backdropImgRef, pointerTargetRef, portalRefs, targetStarRef]);
+  }, [ambientGlowRef, cosmicLayerRef, nebulaLayerRef, pointerTargetRef, portalRefs, targetStarRef]);
 
   return (
     <canvas

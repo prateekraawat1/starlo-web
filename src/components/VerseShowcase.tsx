@@ -20,7 +20,8 @@ export function VerseShowcase() {
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const scrollTrackRef = useRef<HTMLDivElement | null>(null);
-  const backdropImgRef = useRef<HTMLDivElement | null>(null);
+  const nebulaLayerRef = useRef<HTMLDivElement | null>(null);
+  const cosmicLayerRef = useRef<HTMLDivElement | null>(null);
   const ambientGlowRef = useRef<HTMLDivElement | null>(null);
   const portalRefs = useRef<(HTMLElement | null)[]>([]);
   const targetStarRef = useRef(0);
@@ -110,29 +111,47 @@ export function VerseShowcase() {
           pointerTargetRef.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
         }}
       >
-        {/* Layer 0: Photorealistic Deep-Space Milky Way Backdrop + Readability Scrim */}
+        {/* Layer 0: Blended Bioluminescent Nebula + Silk Constellation Cosmic Artwork */}
         <div
-          ref={backdropImgRef}
+          ref={nebulaLayerRef}
           aria-hidden="true"
           className="pointer-events-none absolute -inset-12 z-0 will-change-transform"
-          style={{ transform: "scale(1.08)" }}
+          style={{ transform: "scale(1.07)" }}
         >
           <Image
-            src="/images/verse-galaxy-backdrop.jpg"
+            src="/images/starlo-nebula-bg.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-75"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 42%, rgba(3,4,8,0.28) 0%, rgba(3,4,8,0.62) 65%, rgba(3,4,8,0.88) 100%)",
-            }}
+            className="object-cover opacity-55"
           />
         </div>
+
+        <div
+          ref={cosmicLayerRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-12 z-0 will-change-transform mix-blend-screen"
+          style={{ transform: "scale(1.09)" }}
+        >
+          <Image
+            src="/images/starlo-hero-cosmic.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-80"
+          />
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 42%, rgba(3,4,10,0.34) 0%, rgba(3,4,10,0.68) 68%, rgba(3,4,10,0.9) 100%)",
+          }}
+        />
 
         {/* Layer 1: Parallax Atmospheric Glow + 12-Col Architectural Hairline Grid + Film Grain */}
         <div
@@ -177,7 +196,8 @@ export function VerseShowcase() {
           pointerTargetRef={pointerTargetRef}
           portalRefs={portalRefs}
           ambientGlowRef={ambientGlowRef}
-          backdropImgRef={backdropImgRef}
+          nebulaLayerRef={nebulaLayerRef}
+          cosmicLayerRef={cosmicLayerRef}
           reducedMotion={reducedMotion}
         />
 

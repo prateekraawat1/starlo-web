@@ -26,16 +26,6 @@ interface StarPortalsProps {
   onJumpToStar: (index: number) => void;
 }
 
-const MARQUEE_ITEMS = [
-  "Constellation Stars",
-  "Kinetic Stack",
-  "Album Art Float",
-  "Karaoke Flow",
-  "Minimal Subtitles",
-  "Corner Roam Beat Glow",
-  "lrclib.net Sync",
-];
-
 function StarTether({ theme }: { theme: ThemePreset }) {
   return (
     <div
@@ -89,104 +79,63 @@ export function StarPortals({
 
   return (
     <>
-      {/* STAR 01: HERO */}
+      {/* STAR 01: MINIMAL HERO — Orbital Italic Wordmark + 1-Line Highlight + Visual Stage */}
       <section
         ref={setPortalRef(0)}
         aria-label="Star 01: Starlo Overview"
-        className="star-portal absolute left-1/2 w-[calc(100%-24px)] md:w-[min(940px,calc(100%-148px))] flex-col items-center origin-bottom will-change-transform"
+        className="star-portal absolute left-1/2 w-[calc(100%-24px)] md:w-[min(860px,calc(100%-148px))] flex-col items-center origin-bottom will-change-transform"
         style={{ display: "flex", opacity: 1 }}
       >
-        <div className="flex w-full flex-col items-center gap-2.5 sm:gap-3.5 text-center pb-1">
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span
-              className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em]"
-              style={{ color: theme.star }}
-            >
-              01 / Starlo Desktop Overlay
-            </span>
-            <span className="rounded border border-white/15 bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold text-white">
-              Windows &amp; macOS • Free
-            </span>
-          </div>
-
-          <h1 className="max-w-[780px] text-[30px] leading-[1.04] font-bold tracking-[-0.035em] text-white sm:text-5xl lg:text-[56px]">
-            Spotify lyrics, turned into{" "}
-            <em
-              className="font-serif italic font-normal tracking-[-0.01em]"
-              style={{ color: theme.star }}
-            >
-              living light.
-            </em>
+        <div className="flex w-full flex-col items-center gap-3 sm:gap-4 text-center pb-1">
+          <h1
+            className="starlo-wordmark-reveal font-serif italic font-normal leading-[0.88] text-[64px] sm:text-[96px] lg:text-[116px] bg-clip-text text-transparent select-none drop-shadow-[0_0_48px_rgba(116,164,255,0.28)]"
+            style={{
+              backgroundImage: `linear-gradient(180deg, #ffffff 28%, ${theme.star} 100%)`,
+            }}
+          >
+            Starlo
           </h1>
 
-          <p className="max-w-[520px] text-xs sm:text-sm leading-relaxed text-slate-300/75">
-            A translucent, click-through desktop overlay that lights each word the moment it’s sung
-            — across constellations, kinetic type, and floating album art.
+          <p className="max-w-[540px] text-base sm:text-xl font-medium tracking-tight text-slate-100/90">
+            Spotify lyrics, turned into{" "}
+            <em className="font-serif italic font-normal" style={{ color: theme.star }}>
+              living light.
+            </em>
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
               onClick={() => onJumpToStar(6)}
-              className="rounded px-4 py-2 text-xs sm:text-[13px] font-semibold text-white shadow-lg transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              style={{ background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})` }}
+              className="rounded px-4 py-2 text-xs sm:text-[13px] font-semibold text-[#05070d] bg-[#f5f7ff] shadow-lg transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Download for Windows
+              Download Starlo.exe
             </button>
             <button
               type="button"
               onClick={() => onJumpToStar(1)}
-              className="rounded border border-white/20 bg-white/[0.06] px-4 py-2 text-xs sm:text-[13px] font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="rounded border border-white/20 bg-white/[0.06] px-4 py-2 text-xs sm:text-[13px] font-semibold text-white backdrop-blur-md transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Travel the Galaxy ↓
             </button>
           </div>
 
-          <div className="grid w-full max-w-[760px] grid-cols-1 md:grid-cols-[1.2fr_0.8fr] items-center gap-2.5 sm:gap-4 rounded-xl border border-white/15 bg-[#060912]/75 backdrop-blur-2xl p-3 sm:p-4 text-left shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
-            <div>
-              <div className="mb-1 flex items-center justify-between text-[11px] text-slate-300/70">
-                <span className="font-semibold text-white">Constellation Stars Preview</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Midnight City • M83
-                </span>
-              </div>
-              <div className="flex h-[92px] sm:h-[108px] items-center justify-center">
-                <EnginePreview
-                  styleId="constellation"
-                  theme={theme}
-                  speed={activeSpeed}
-                  fontScale={activeScale}
-                  compact
-                />
-              </div>
+          <div className="w-full max-w-[660px] rounded-xl border border-white/15 bg-[#060912]/72 backdrop-blur-2xl px-4 py-3 sm:px-6 sm:py-4 shadow-[0_26px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12)]">
+            <div className="mb-1.5 flex items-center justify-between text-[11px] text-slate-300/75">
+              <span className="font-medium text-white/90">Constellation Stars</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Midnight City • M83
+              </span>
             </div>
-
-            <div className="border-t pt-2.5 md:border-t-0 md:border-l md:pt-0 md:pl-4 border-white/10 flex flex-col gap-1">
-              <div
-                className="font-mono text-[10px] font-bold uppercase tracking-[0.12em]"
-                style={{ color: theme.star }}
-              >
-                Active Preset
-              </div>
-              <div className="text-sm sm:text-base font-bold text-white">{theme.name}</div>
-              <p className="text-[11px] leading-snug text-slate-300/70">
-                5 lyric engines · 6 colorways · 4 BPM beat visualizers · Zero-key lrclib.net sync.
-              </p>
-            </div>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="w-full max-w-[760px] overflow-hidden pt-0.5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
-          >
-            <div className="marquee-track font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-300/45">
-              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-                <span key={idx} className="inline-flex items-center gap-5">
-                  <span>{item}</span>
-                  <span>•</span>
-                </span>
-              ))}
+            <div className="flex h-[108px] sm:h-[132px] items-center justify-center">
+              <EnginePreview
+                styleId="constellation"
+                theme={theme}
+                speed={activeSpeed}
+                fontScale={activeScale}
+                compact
+              />
             </div>
           </div>
         </div>
